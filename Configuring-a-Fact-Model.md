@@ -6,7 +6,6 @@ For example, defining your fact model like the example below will auto link to t
 
 ```ruby
 class OrderFactModel < ActiveReporting::FactModel
-
 end
 ```
 
@@ -22,3 +21,12 @@ class OrderFactModel < ActiveReporting::FactModel
 end
 ```
 
+## Configuring a fact model's measure
+
+`ActiveReporting` assumes the column of a fact model used for summing, averaging, etc. is called `value`. This may be changed on a fact model using `ActiveReporting::FactModel.meature=`. You may pass in a string or symbol of the column you wish to use for aggregations.
+
+```ruby
+class OrderFactModel < ActiveReporting::FactModel
+  measure = :total
+end
+```
