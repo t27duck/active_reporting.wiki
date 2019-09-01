@@ -23,22 +23,3 @@ class UserFactModel < ActiveReporting::FactModel
   default_dimension_label :username
 end
 ```
-
-For dimensions that can have a hierarchy (such as a mobile phone), you can declare the what columns make it up. This will allow reports to dimension against a fact model and be able to use different labels to group by.
-
-```ruby
-class PhoneFactModel < ActiveReporting::FactModel
-  hierarchy_labels [:model_name, :manufacturer, :os, :wireless_technology]
-end
-```
-
-When referencing a dimension by it's hierarchy, you can declare to use a different label to use for display. For example, if you have a [date dimension](http://community.idera.com/blog/b/community_blog/posts/why-use-a-date-dimension-table-in-a-data-warehouse/), you could construct a hierarchy of day, month, year, quarter. Let's say you want to dimension by month but want to display the name of the month (a column on the table called "month_name") instead of the number (the "month" column). You can do that with this feature by declaring the hierarchical dimension "month" to have label of "month_name".
-
-```ruby
-class DateDimensionFactModel < ActiveReporting::FactModel
-  hierarchy_labels [:day, :month, :year, :quarter]
-
-  hierarchy_label :month, :month_name
-  hierarchy_label :quarter, :quarter_name
-end
-```
